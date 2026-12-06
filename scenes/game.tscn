@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://csnj77ohxhj2i"]
+
+[ext_resource type="AudioStream" uid="uid://cbvmwtu1w6d7" path="res://songs/undertale.wav" id="1_0wfyh"]
+[ext_resource type="Script" uid="uid://7sbpiq26vsv6" path="res://scenes/conductor.gd" id="1_o5qli"]
+
+[node name="Node2D" type="Node2D" unique_id=1566740783]
+
+[node name="Conductor" type="AudioStreamPlayer" parent="." unique_id=1292395819]
+stream = ExtResource("1_0wfyh")
+autoplay = true
+script = ExtResource("1_o5qli")
+bpm = 101
+
+[node name="Label" type="Label" parent="." unique_id=1485298652]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 74.735
+offset_bottom = 41.15
+theme_override_font_sizes/font_size = 50
+text = "Score:"
