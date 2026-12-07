@@ -150,7 +150,6 @@ func _draw() -> void:
 		for note in held_frets[fret].size():
 			if held_frets[fret][note]:
 				draw_fret_indicator(fret,note)
-	pass
 
 
 func draw_fret_indicator(string: int, fret_position: int):

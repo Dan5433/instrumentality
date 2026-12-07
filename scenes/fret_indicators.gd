@@ -2,6 +2,7 @@ extends Node2D
 
 @export var indicator_radius = 5
 
+@onready var conductor: AudioStreamPlayer = $"../Conductor"
 @onready var song_manager: Node2D = $"../Song Manager"
 
 
@@ -12,13 +13,14 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	var song = song_manager.song
+	
 	for string in song.size():
 		var proximity_to_beat := 100000.0
 		var fret_position: int
 		for i in song[string].size():
 			var fret = song[string][i]
 			for note in fret:
-				var proximity = abs($"../Conductor".beat - note)
+				var proximity = abs(conductor.beat - note)
 				if(proximity < proximity_to_beat):
 					fret_position = i
 					proximity_to_beat = proximity
