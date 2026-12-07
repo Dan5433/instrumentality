@@ -12,7 +12,6 @@
 
 [node name="Conductor" type="AudioStreamPlayer" parent="." unique_id=1292395819]
 stream = ExtResource("1_lnu2h")
-autoplay = true
 script = ExtResource("2_lbhrr")
 bpm = 101
 
