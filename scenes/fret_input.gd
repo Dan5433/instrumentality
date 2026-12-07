@@ -1,5 +1,6 @@
 extends Node2D
 
+@onready var manager: Node2D = $"../Song Manager"
 @export var indicator_radius = 5
 
 var held_frets = [
@@ -12,6 +13,8 @@ var held_frets = [
 ]
 
 func _process(delta: float) -> void:
+	var previous_held_frets = held_frets.duplicate(true)
+	
 	for fret in held_frets.size():
 		for note in held_frets[fret].size():
 			held_frets[fret][note] = false
@@ -143,6 +146,15 @@ func _process(delta: float) -> void:
 		held_frets[5][9] = true
 	
 	queue_redraw()
+	
+	for fret in held_frets.size():
+		var highest_fretted = -1
+		for note in previous_held_frets[fret].size():
+			if(previous_held_frets[fret][note]):
+				highest_fretted = note
+		for note in held_frets[fret].size():
+			if(note > highest_fretted and held_frets[fret][note] and not previous_held_frets[fret][note]):
+				manager.handle_strum(fret, highest_fretted)
 
 
 func _draw() -> void:
