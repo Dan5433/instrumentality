@@ -2,6 +2,7 @@ extends Node2D
 
 @export var strum_leniency = 0.5
 @onready var conductor: AudioStreamPlayer = $"../Conductor"
+@onready var score: Label = $"../Score"
 
 var song = [
 	[[1],[],[],[],[],[],[],[],[],[]],
@@ -29,5 +30,10 @@ func handle_strum(string: int, note: int):
 		return
 		
 	var beat_difference = abs(conductor.beat - notes[0])
-	if beat_difference < strum_leniency:
-		notes.pop_front()
+	if beat_difference >= strum_leniency:
+		return
+	
+	notes.pop_front()
+	var accuracy: int = round((1 - (beat_difference / strum_leniency)) * 100.0)
+	score.score += accuracy
+	
