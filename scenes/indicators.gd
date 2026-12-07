@@ -2,14 +2,7 @@ extends Node2D
 
 @export var indicator_radius = 5
 
-var song = [
-	[[1,6],[2],[3],[4],[5],[],[],[],[],[]],
-	[[1],[2],[3],[4],[5],[],[],[],[],[]],
-	[[1],[2],[3],[4],[5],[],[],[],[],[]],
-	[[1],[2],[3],[4],[5],[],[],[],[],[]],
-	[[1],[2],[3],[4],[5],[],[],[],[],[]],
-	[[1],[2],[3],[4],[5],[],[],[],[],[]],
-]
+@onready var song_manager: Node2D = $"../Song Manager"
 
 
 func _process(delta: float) -> void:
@@ -18,6 +11,7 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
+	var song = song_manager.song
 	for string in song.size():
 		var proximity_to_beat := 100000.0
 		var fret_position: int
