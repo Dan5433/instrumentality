@@ -2,8 +2,10 @@ extends Node2D
 class_name SongManager
 
 
+@onready var sampler: SamplerInstrument = $"../Instrument/Sampler"
+
 @export var strum_leniency = 0.5
-@onready var conductor: AudioStreamPlayer = $"../Conductor"
+@onready var conductor: Conductor = $"../Conductor"
 @onready var score: Label = $"../Score"
 
 @export var beat_indicator_spacing = 100.0
@@ -20,6 +22,7 @@ var song = [
 
 
 func _process(delta: float) -> void:
+	var prev_beat := 0
 	for string in song:
 		for notes in string:
 			while not notes.is_empty():
@@ -27,6 +30,9 @@ func _process(delta: float) -> void:
 					notes.pop_front()
 				else:
 					break
+	prev_beat = conductor.beat
+	
+	
 
 
 func handle_strum(string: int, note: int):
