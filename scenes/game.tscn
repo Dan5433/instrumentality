@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://4566d83dsv2c" path="res://scenes/song_manager.gd" id="5_iywne"]
 [ext_resource type="Script" uid="uid://c3uhtudjsvlee" path="res://scenes/fret_instrument.gd" id="5_p57ef"]
 [ext_resource type="Script" uid="uid://c6xr332bqy6ew" path="res://scenes/note_indicators.gd" id="5_u5sy4"]
+[ext_resource type="Script" uid="uid://2ag1petdt53" path="res://addons/SimpleSampler/sampler_instrument.gd" id="9_0tnpc"]
 
 [node name="Node2D" type="Node2D" unique_id=1566740783]
 
@@ -47,3 +48,7 @@ indicator_spacing = 200
 
 [node name="Song Manager" type="Node2D" parent="." unique_id=728491005]
 script = ExtResource("5_iywne")
+
+[node name="SamplerInstrument" type="AudioStreamPlayer" parent="." unique_id=1663851440]
+script = ExtResource("9_0tnpc")
+metadata/_custom_type_script = "uid://2ag1petdt53"
