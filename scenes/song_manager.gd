@@ -1,16 +1,21 @@
 extends Node2D
+class_name SongManager
+
 
 @export var strum_leniency = 0.5
 @onready var conductor: AudioStreamPlayer = $"../Conductor"
 @onready var score: Label = $"../Score"
 
+@export var beat_indicator_spacing = 100.0
+@export var beat_indicator_radius = 100.0
+
 var song = [
-	[[1],[],[],[],[],[],[],[],[],[]],
-	[[],[2],[],[],[],[],[],[],[],[]],
-	[[],[],[3],[],[],[],[],[],[],[]],
-	[[],[2],[],[],[],[],[],[],[],[]],
-	[[],[],[],[4],[],[],[],[],[],[]],
-	[[],[],[],[],[5],[],[],[],[],[]],
+	[[0],[],[],[],[],[],[],[],[],[],[]],
+	[[],[],[],[],[],[],[],[],[],[],[]],
+	[[0],[],[],[],[],[],[],[],[],[],[]],
+	[[],[],[],[],[],[],[],[],[],[],[]],
+	[[],[],[],[],[],[],[],[],[],[],[]],
+	[[],[],[],[],[],[],[],[],[],[],[]],
 ]
 
 
@@ -36,4 +41,13 @@ func handle_strum(string: int, note: int):
 	notes.pop_front()
 	var accuracy: int = round((1 - (beat_difference / strum_leniency)) * 100.0)
 	score.score += accuracy
+
+
+func calc_indicator_x(fret_position: int) -> float:
+	if fret_position == 0:
+		return 275
 	
+	var x := 245.0
+	for i in fret_position:
+		x += 120 - i * 4.5
+	return x

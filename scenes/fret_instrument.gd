@@ -1,0 +1,39 @@
+extends Node2D
+class_name FrettedInstrument
+
+
+@onready var song_manager: SongManager = $"../Song Manager"
+@onready var conductor: AudioStreamPlayer = $"../Conductor"
+
+@export var indicator_radius = 5
+@export var strings = 6
+
+var held_strings: Array[int]
+
+
+func _ready() -> void:
+	held_strings.resize(strings)
+
+func _process(delta: float) -> void:
+	for string in held_strings.size():
+		var highest = 0
+		for i in 10:
+			if Input.is_action_pressed("fret"+str(string+1)+"."+str(i+1)):
+				highest = i+1
+		if highest > held_strings[string]:
+			song_manager.handle_strum(string, highest)
+		held_strings[string] = highest
+	
+	queue_redraw()
+
+
+func _draw() -> void:
+	for string in held_strings.size():
+		draw_fret_indicator(string, held_strings[string])
+
+
+func draw_fret_indicator(string: int, fret_position: int):
+	var x := song_manager.calc_indicator_x(fret_position)
+	
+	var indicator_position = Vector2(x, 407 + string * 31)
+	draw_circle(indicator_position, indicator_radius, Color.BLACK)

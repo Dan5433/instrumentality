@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://cai6vaib6d1ta" path="res://scenes/score.gd" id="4_gee14"]
 [ext_resource type="Script" uid="uid://df3gol46my8un" path="res://scenes/fret_indicators.gd" id="4_lbhrr"]
 [ext_resource type="Script" uid="uid://4566d83dsv2c" path="res://scenes/song_manager.gd" id="5_iywne"]
-[ext_resource type="Script" uid="uid://c3uhtudjsvlee" path="res://scenes/fret_input.gd" id="5_p57ef"]
+[ext_resource type="Script" uid="uid://c3uhtudjsvlee" path="res://scenes/fret_instrument.gd" id="5_p57ef"]
 [ext_resource type="Script" uid="uid://c6xr332bqy6ew" path="res://scenes/note_indicators.gd" id="5_u5sy4"]
 
 [node name="Node2D" type="Node2D" unique_id=1566740783]
@@ -32,18 +32,18 @@ theme_override_font_sizes/font_size = 50
 text = "Score:"
 script = ExtResource("4_gee14")
 
-[node name="Fret Indicators" type="Node2D" parent="." unique_id=1893001358]
+[node name="Instrument" type="Node2D" parent="." unique_id=1242685704]
+script = ExtResource("5_p57ef")
+indicator_radius = 10
+
+[node name="Fret Indicators" type="Node2D" parent="Instrument" unique_id=1893001358]
 script = ExtResource("4_lbhrr")
 indicator_radius = 12
 
-[node name="Note Indicators" type="Node2D" parent="." unique_id=512162899]
+[node name="Beat Indicators" type="Node2D" parent="." unique_id=512162899]
 script = ExtResource("5_u5sy4")
 indicator_radius = 15
 indicator_spacing = 200
-
-[node name="Fret Input" type="Node2D" parent="." unique_id=1242685704]
-script = ExtResource("5_p57ef")
-indicator_radius = 10
 
 [node name="Song Manager" type="Node2D" parent="." unique_id=728491005]
 script = ExtResource("5_iywne")

@@ -1,10 +1,12 @@
 extends Node2D
+class_name BeatIndicators
+
 
 @export var indicator_radius = 5
 @export var indicator_spacing = 100
 
 @onready var conductor: AudioStreamPlayer = $"../Conductor"
-@onready var song_manager: Node2D = $"../Song Manager"
+@onready var song_manager: SongManager = $"../Song Manager"
 
 
 func _process(delta: float) -> void:
@@ -12,6 +14,7 @@ func _process(delta: float) -> void:
 	pass
 
 
+# show when to hit notes
 func _draw() -> void:
 	var song = song_manager.song
 	
@@ -23,10 +26,7 @@ func _draw() -> void:
 
 
 func draw_note_indicator(string: int,fret_position: int, beat):
-	var x = 365
-	for i in fret_position:
-		x += 120 - i * 5.75
-		
+	var x := song_manager.calc_indicator_x(fret_position)
 	x += indicator_spacing * (beat - conductor.beat)
 	
 	var indicator_position = Vector2(x, 407 + string * 31)
