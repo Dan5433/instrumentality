@@ -27,6 +27,7 @@ var note_values :Dictionary[String, int] = {
 
 # Return the number value of a note from its name and octave (where C0 is 0)
 func get_note_value(tone: String, octave: int = 4) -> int:
+	tone = tone.to_upper()
 	if !note_values.has(tone):
 		push_error("'" + str(tone) + "' is not a valid note!")
 		return 0

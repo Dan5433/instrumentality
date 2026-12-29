@@ -22,7 +22,7 @@ var song = [
 
 
 func _process(delta: float) -> void:
-	var prev_beat := 0
+	var prev_beat := 0.0
 	for string in song:
 		for notes in string:
 			while not notes.is_empty():

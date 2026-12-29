@@ -280,12 +280,6 @@ metadata/_custom_type_script = "uid://dtpmtwvvk0ac7"
 
 [node name="Node2D" type="Node2D" unique_id=1566740783]
 
-[node name="Conductor" type="AudioStreamPlayer" parent="." unique_id=1292395819]
-stream = ExtResource("1_lnu2h")
-volume_db = -80.0
-script = ExtResource("2_lbhrr")
-bpm = 101
-
 [node name="Guitar" type="Sprite2D" parent="." unique_id=633006345]
 position = Vector2(1452, 485)
 rotation = -1.5707964
@@ -323,3 +317,8 @@ indicator_spacing = 200
 
 [node name="Song Manager" type="Node2D" parent="." unique_id=728491005]
 script = ExtResource("5_iywne")
+
+[node name="Conductor" type="AudioStreamPlayer" parent="." unique_id=1292395819]
+stream = ExtResource("1_lnu2h")
+volume_db = -80.0
+script = ExtResource("2_lbhrr")
