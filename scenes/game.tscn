@@ -282,6 +282,7 @@ metadata/_custom_type_script = "uid://dtpmtwvvk0ac7"
 
 [node name="Conductor" type="AudioStreamPlayer" parent="." unique_id=1292395819]
 stream = ExtResource("1_lnu2h")
+volume_db = -80.0
 script = ExtResource("2_lbhrr")
 bpm = 101
 
@@ -309,6 +310,7 @@ script = ExtResource("4_lbhrr")
 indicator_radius = 12
 
 [node name="Sampler" type="AudioStreamPlayer" parent="Instrument" unique_id=1663851440]
+volume_db = 12.0
 script = ExtResource("9_0tnpc")
 max_notes = 10
 samples = Array[ExtResource("9_vtaks")]([SubResource("Resource_0tnpc"), SubResource("Resource_vtaks"), SubResource("Resource_kvpfn"), SubResource("Resource_kvuet"), SubResource("Resource_trtic"), SubResource("Resource_rysoc"), SubResource("Resource_ssvqc"), SubResource("Resource_264po"), SubResource("Resource_1kice"), SubResource("Resource_37s47"), SubResource("Resource_bt5mj"), SubResource("Resource_e1j6l"), SubResource("Resource_pl11u"), SubResource("Resource_bhx41"), SubResource("Resource_qnb83"), SubResource("Resource_sww3w"), SubResource("Resource_suyxu"), SubResource("Resource_sgl2t"), SubResource("Resource_twgab"), SubResource("Resource_02fa5"), SubResource("Resource_nepv3"), SubResource("Resource_7025r"), SubResource("Resource_m4url"), SubResource("Resource_8ool0"), SubResource("Resource_pr1ej"), SubResource("Resource_05nbr"), SubResource("Resource_0sl42"), SubResource("Resource_oaba0"), SubResource("Resource_458eo"), SubResource("Resource_h3rex"), SubResource("Resource_fedci"), SubResource("Resource_8qswn"), SubResource("Resource_rm0al"), SubResource("Resource_i4re6"), SubResource("Resource_pf7vy")])
