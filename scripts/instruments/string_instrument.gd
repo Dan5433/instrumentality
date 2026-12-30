@@ -40,7 +40,7 @@ func _process(delta: float) -> void:
 		for i in 10:
 			if Input.is_action_pressed("fret"+str(string+1)+"."+str(i+1)):
 				highest = i+1
-		if highest > held_strings[string]:
+		if highest > held_strings[string] and not Input.is_action_pressed("fret_override"):
 			play_string(string)
 			song_manager.handle_strum(string, highest)
 		held_strings[string] = highest
