@@ -3,7 +3,7 @@ class_name FretIndicators
 
 
 @export var indicator_radius = 5
-@onready var instrument: FrettedInstrument = $".."
+@onready var instrument: StringInstrument = $".."
 
 
 func _process(delta: float) -> void:

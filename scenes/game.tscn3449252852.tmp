@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://csnj77ohxhj2i"]
+
+[ext_resource type="AudioStream" uid="uid://cbvmwtu1w6d7" path="res://songs/undertale.wav" id="1_lnu2h"]
+[ext_resource type="Script" uid="uid://7sbpiq26vsv6" path="res://scenes/scripts/audio/conductor.gd" id="2_lbhrr"]
+[ext_resource type="Texture2D" uid="uid://cvi33mothgpud" path="res://guitar.jpeg" id="3_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://ryv2wy3ox85f" path="res://samplers/guitar.tscn" id="4_0tnpc"]
+[ext_resource type="Script" uid="uid://cai6vaib6d1ta" path="res://scenes/score.gd" id="4_gee14"]
+[ext_resource type="Script" uid="uid://df3gol46my8un" path="res://scenes/scripts/indicators/fret_indicators.gd" id="4_lbhrr"]
+[ext_resource type="Script" uid="uid://c3uhtudjsvlee" path="res://scenes/scripts/instruments/fret_instrument.gd" id="5_0sl42"]
+[ext_resource type="Script" uid="uid://4566d83dsv2c" path="res://scenes/scripts/audio/song_manager.gd" id="5_iywne"]
+[ext_resource type="Script" uid="uid://c6xr332bqy6ew" path="res://scenes/scripts/indicators/note_indicators.gd" id="5_u5sy4"]
+
+[node name="Node2D" type="Node2D" unique_id=1566740783]
+
+[node name="Guitar" type="Sprite2D" parent="." unique_id=633006345]
+position = Vector2(1452, 485)
+rotation = -1.5707964
+scale = Vector2(2, 2)
+texture = ExtResource("3_lnu2h")
+
+[node name="Score" type="Label" parent="." unique_id=1485298652]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 74.735
+offset_bottom = 41.15
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 50
+text = "Score:"
+script = ExtResource("4_gee14")
+
+[node name="Instrument" type="Node2D" parent="." unique_id=1242685704]
+script = ExtResource("5_0sl42")
+indicator_radius = 8
+sampler = ExtResource("4_0tnpc")
+
+[node name="Fret Indicators" type="Node2D" parent="Instrument" unique_id=1893001358]
+script = ExtResource("4_lbhrr")
+indicator_radius = 12
+
+[node name="Beat Indicators" type="Node2D" parent="." unique_id=512162899]
+script = ExtResource("5_u5sy4")
+indicator_radius = 15
+indicator_spacing = 200
+
+[node name="Song Manager" type="Node2D" parent="." unique_id=728491005]
+script = ExtResource("5_iywne")
+
+[node name="Conductor" type="AudioStreamPlayer" parent="." unique_id=1292395819]
+stream = ExtResource("1_lnu2h")
+volume_db = -80.0
+script = ExtResource("2_lbhrr")

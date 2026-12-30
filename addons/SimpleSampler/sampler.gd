@@ -47,7 +47,7 @@ func _ready():
 		timer.one_shot = true;
 		timer.connect("timeout", _end_sustain)
 
-func play_note(note: String, octave: int = 4, velocity : int = 5):
+func play_note(note: String, octave: int = 4, velocity : int = 5, offset: float = 0):
 	# play only samples matching velocity
 	var matching_samples: Array[NoteSample] = samples.filter(
 		func(sample: NoteSample): return sample.velocity == velocity
@@ -96,7 +96,7 @@ func play_note(note: String, octave: int = 4, velocity : int = 5):
 		tween.tween_callback(_end_attack)
 		in_attack = true
 
-	play(0.0)
+	play(offset)
 
 	# If sustain is set with no atack, plan a release
 	if (env_sustain > 0 && env_attack <= 0):

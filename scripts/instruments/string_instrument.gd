@@ -1,5 +1,5 @@
 extends Node2D
-class_name FrettedInstrument
+class_name StringInstrument
 
 
 @onready var song_manager: SongManager = $"../Song Manager"
@@ -9,10 +9,29 @@ class_name FrettedInstrument
 @export var strings = 6
 
 var held_strings: Array[int]
+var tuning: Array[int]
+
+@export var sampler: PackedScene
+var samplers: Array[Sampler]
+var calculator: NoteValueCalculator
 
 
 func _ready() -> void:
 	held_strings.resize(strings)
+	tuning.resize(strings)
+	
+	calculator = get_node("/root/NoteValue")
+	tuning[5] = calculator.get_note_value("e",2)
+	tuning[4] = calculator.get_note_value("a",2)
+	tuning[3] = calculator.get_note_value("d",3)
+	tuning[2] = calculator.get_note_value("g",3)
+	tuning[1] = calculator.get_note_value("b",3)
+	tuning[0] = calculator.get_note_value("e",4)
+	
+	samplers.resize(strings)
+	for i in samplers.size():
+		samplers[i] = sampler.instantiate()
+		add_child(samplers[i])
 
 
 func _process(delta: float) -> void:
@@ -22,6 +41,7 @@ func _process(delta: float) -> void:
 			if Input.is_action_pressed("fret"+str(string+1)+"."+str(i+1)):
 				highest = i+1
 		if highest > held_strings[string]:
+			play_string(string)
 			song_manager.handle_strum(string, highest)
 		held_strings[string] = highest
 	
@@ -38,3 +58,8 @@ func draw_fret_indicator(string: int, fret_position: int):
 	
 	var indicator_position = Vector2(x, 407 + string * 31)
 	draw_circle(indicator_position, indicator_radius, Color.BLACK)
+
+
+func play_string(string: int):
+	var note := tuning[string] + held_strings[string]
+	samplers[string].play_note(calculator.get_note_name(note),calculator.get_note_octave(note), 5, 0.189)

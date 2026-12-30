@@ -21,10 +21,10 @@ func _ready():
 		add_child(sampler)
 		samplers.append(sampler)
 
-func play_note(note: String, octave: int = 4, velocity: int = 5):
+func play_note(note: String, octave: int = 4, velocity: int = 5, offset: float = 0):
 	# Call one of the sampler to play the note
 	var sampler: Sampler = samplers[next_available]
-	sampler.play_note(note, octave, velocity)
+	sampler.play_note(note, octave, velocity, offset)
 	next_available = (next_available + 1) % max_notes
 	last_sampler_used = sampler
 

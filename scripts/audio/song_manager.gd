@@ -2,8 +2,6 @@ extends Node2D
 class_name SongManager
 
 
-@onready var sampler: SamplerInstrument = $"../Instrument/Sampler"
-
 @export var strum_leniency := 0.5
 @onready var conductor: Conductor = $"../Conductor"
 @onready var score: Label = $"../Score"
