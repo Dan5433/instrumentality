@@ -1,7 +1,8 @@
 extends AudioStreamPlayer
 class_name Conductor
 
-@export var start_offset := 5.
+
+@export var start_offset := 5.0
 
 var midi: MidiFileParser
 var bpm: int
@@ -10,12 +11,14 @@ var time_division: int
 
 var beat := 0.0
 
+
 func _ready() -> void:
 	beat = -start_offset
 	
 	midi = MidiFileParser.load_file("res://songs/DontForget.mid")
 	time_division = midi.header.time_division
 	
+	var prev_ticks := 0
 	for event in midi.tracks[0].events:
 		if event is MidiFileParser.Meta:
 			if event.type == MidiFileParser.Meta.Type.SET_TEMPO:
@@ -27,14 +30,11 @@ func _ready() -> void:
 		if event.status != MidiFileParser.Midi.Status.NOTE_ON:
 			continue
 		
-		var wait := event.absolute_ticks * 60.0 / (bpm * time_division)
-		play_note(event.key,event.octave,wait)
-
-	
-func play_note(note: String, octave: int, wait: float):
-	if wait > 0:
+		var wait := (event.absolute_ticks - prev_ticks) * 60.0 / (bpm * time_division)
+		prev_ticks = event.absolute_ticks
 		await get_tree().create_timer(wait).timeout
-	sampler.play_note(note,octave)
+		sampler.play_note(event.key,event.octave)
+		
 
 func _process(delta: float) -> void:
 	beat += bpm / 60.0 * delta

@@ -298,6 +298,7 @@ script = ExtResource("4_gee14")
 
 [node name="Instrument" type="Node2D" parent="." unique_id=1242685704]
 script = ExtResource("5_0sl42")
+indicator_radius = 8
 
 [node name="Fret Indicators" type="Node2D" parent="Instrument" unique_id=1893001358]
 script = ExtResource("4_lbhrr")

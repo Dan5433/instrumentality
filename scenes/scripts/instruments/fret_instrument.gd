@@ -14,6 +14,7 @@ var held_strings: Array[int]
 func _ready() -> void:
 	held_strings.resize(strings)
 
+
 func _process(delta: float) -> void:
 	for string in held_strings.size():
 		var highest = 0
