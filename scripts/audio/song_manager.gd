@@ -27,6 +27,9 @@ func _process(delta: float) -> void:
 
 func handle_strum(string: int, fret: int):
 	var fret_notes: Array = instrument.notes[string][fret]
+	if fret_notes.is_empty():
+		return
+		
 	var note_timing: float = fret_notes[0]
 	
 	var time_difference = abs(time - note_timing)
