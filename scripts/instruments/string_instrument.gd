@@ -4,7 +4,6 @@ class_name StringInstrument
 const MAX_FRETS := 10
 
 @onready var song_manager: SongManager = $"../Song Manager"
-@onready var conductor: AudioStreamPlayer = $"../Conductor"
 
 @export var indicator_radius = 5
 @export var strings = 6
@@ -24,10 +23,12 @@ func _ready() -> void:
 	tuning.resize(strings)
 	
 	notes.resize(strings)
-	notes.fill([])
-	for string: Array in notes:
-		string.resize(MAX_FRETS + 1)
-		string.fill([])
+	for string in notes.size():
+		notes[string] = []
+		notes[string].resize(MAX_FRETS + 1)
+		
+		for fret in notes[string].size():
+			notes[string][fret] = []
 	
 	calculator = get_node("/root/NoteValue")
 	tuning[5] = calculator.get_note_value("e",2)
