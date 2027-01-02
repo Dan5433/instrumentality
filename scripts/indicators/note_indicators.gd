@@ -40,6 +40,6 @@ func draw_note_indicator(string: int,fret_position: int, time: float):
 	
 	var indicator_position = Vector2(x, 407 + string * 31)
 	
-	var weight := minf((time - instrument.song_manager.time) / change_start_time, 1)
+	var weight := minf(absf(time - instrument.song_manager.time) / change_start_time, 1)
 	var color := Color.WEB_GREEN.lerp(Color.WEB_GRAY, weight)
 	draw_circle(indicator_position, 2 * instrument.indicator_radius, color)
