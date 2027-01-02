@@ -11,7 +11,6 @@ class_name SongManager
 @export var beat_indicator_spacing = 100.0
 @export var beat_indicator_radius = 100.0
 
-var bpm_changes: Dictionary[float, int]
 var time := 0.0
 
 
@@ -63,7 +62,6 @@ func load_midi(path: String):
 		if event is MidiFileParser.Meta:
 			if event.type == MidiFileParser.Meta.Type.SET_TEMPO:
 				bpm = event.bpm
-				bpm_changes.set(bpm, timestamp)
 		if not event is MidiFileParser.Midi:
 			continue
 			

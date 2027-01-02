@@ -26,12 +26,15 @@ text = "Score:"
 script = ExtResource("4_gee14")
 
 [node name="Instrument" type="Node2D" parent="." unique_id=1242685704]
+z_index = 1
 script = ExtResource("5_0sl42")
 indicator_radius = 8
 sampler = ExtResource("4_0tnpc")
 
 [node name="Play Indicators" type="Node2D" parent="Instrument" unique_id=1893001358]
+z_index = -1
 script = ExtResource("5_u5sy4")
+change_start_time = 0.4
 
 [node name="Song Manager" type="Node2D" parent="." unique_id=728491005]
 script = ExtResource("5_iywne")

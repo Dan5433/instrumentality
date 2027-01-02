@@ -37,6 +37,8 @@ func _ready() -> void:
 	tuning[2] = calculator.get_note_value("g",3)
 	tuning[1] = calculator.get_note_value("b",3)
 	tuning[0] = calculator.get_note_value("e",4)
+	for tune in tuning.size():
+		tuning[tune]-=1
 	
 	samplers.resize(strings)
 	for i in samplers.size():
@@ -52,10 +54,21 @@ func _process(delta: float) -> void:
 				highest = i+1
 		if highest > held_strings[string] and not Input.is_action_pressed("fret_override"):
 			play_string(string)
-			song_manager.handle_strum(string, highest)
+			#song_manager.handle_strum(string, highest)
 		held_strings[string] = highest
 	
 	queue_redraw()
+	
+	if notes.is_empty():
+		return
+	
+	for string: Array in notes:
+		for fret: Array in string:
+			if fret.is_empty():
+				continue
+			if fret[0] < song_manager.time - song_manager.strum_leniency:
+				fret.pop_front()
+	
 
 
 func _draw() -> void:
