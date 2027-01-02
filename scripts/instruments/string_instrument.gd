@@ -3,6 +3,8 @@ class_name StringInstrument
 
 const MAX_FRETS := 10
 
+const SHOWCASE := true
+
 @onready var song_manager: SongManager = $"../Song Manager"
 
 @export var indicator_radius = 5
@@ -62,12 +64,18 @@ func _process(delta: float) -> void:
 	if notes.is_empty():
 		return
 	
-	for string: Array in notes:
-		for fret: Array in string:
-			if fret.is_empty():
+	for string in notes.size():
+		for fret in notes[string].size():
+			if notes[string][fret].is_empty():
 				continue
-			if fret[0] < song_manager.time - song_manager.strum_leniency:
-				fret.pop_front()
+			
+			if SHOWCASE and notes[string][fret][0] < song_manager.time:
+				samplers[string].play_note(calculator.get_note_name(tuning[string] + fret),calculator.get_note_octave(tuning[string] + fret), 5, 0.189)
+				notes[string][fret].pop_front()
+			
+			if not SHOWCASE and notes[string][fret][0] < song_manager.time - song_manager.strum_leniency:
+				notes[string][fret].pop_front()
+				
 	
 
 
