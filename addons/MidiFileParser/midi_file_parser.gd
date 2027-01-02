@@ -354,8 +354,8 @@ func parse_channel_event() -> int:
 		prev_midi_channel = current_midi.channel
 		byte_index = byte_index_start + datalen + 1
 	if current_midi.status == current_midi.Status.NOTE_ON || current_midi.status == current_midi.Status.NOTE_OFF || current_midi.status == current_midi.Status.NOTE_AT:
-		var midiKey = current_midi.param1 - 21
-		current_midi.octave = floor((current_midi.param1 - 12) / 12)
+		var midiKey = current_midi.param1 - 9
+		current_midi.octave = floor((current_midi.param1) / 12)
 		current_midi.key = key_order[midiKey - (current_midi.octave * 12)]
 		current_midi.note_name = current_midi.key + str(current_midi.octave)
 		current_midi.velocity = 1.0 / 127.0 * current_midi.param2

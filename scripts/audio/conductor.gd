@@ -9,6 +9,7 @@ var bpm: int
 var time_division: int
 
 var beat := 0.0
+@onready var guitar_string: SamplerInstrument = $"../Guitar String"
 
 
 func _ready() -> void:
@@ -32,7 +33,7 @@ func _ready() -> void:
 		var wait := (event.absolute_ticks - prev_ticks) * 60.0 / (bpm * time_division)
 		prev_ticks = event.absolute_ticks
 		await get_tree().create_timer(wait).timeout
-		#sampler.play_note(event.key,event.octave)
+		guitar_string.play_note(event.key,event.octave)
 		
 
 func _process(delta: float) -> void:

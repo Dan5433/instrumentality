@@ -1,6 +1,7 @@
 extends Node2D
 class_name StringInstrument
 
+const MAX_FRETS := 10
 
 @onready var song_manager: SongManager = $"../Song Manager"
 @onready var conductor: AudioStreamPlayer = $"../Conductor"
@@ -15,10 +16,18 @@ var tuning: Array[int]
 var samplers: Array[Sampler]
 var calculator: NoteValueCalculator
 
+var notes = []
+
 
 func _ready() -> void:
 	held_strings.resize(strings)
 	tuning.resize(strings)
+	
+	notes.resize(strings)
+	notes.fill([])
+	for string: Array in notes:
+		string.resize(MAX_FRETS + 1)
+		string.fill([])
 	
 	calculator = get_node("/root/NoteValue")
 	tuning[5] = calculator.get_note_value("e",2)
@@ -63,3 +72,15 @@ func draw_fret_indicator(string: int, fret_position: int):
 func play_string(string: int):
 	var note := tuning[string] + held_strings[string]
 	samplers[string].play_note(calculator.get_note_name(note),calculator.get_note_octave(note), 5, 0.189)
+
+
+func add_note(tone: String, octave: int, time: float):
+	var value := calculator.get_note_value(tone, octave)
+	for string in notes.size():
+		var min_note := tuning[string]
+		if value < min_note or value >= min_note + MAX_FRETS:
+			continue
+			
+		var fret := value - min_note
+		notes[string][fret].append(time)
+		return
