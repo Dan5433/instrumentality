@@ -2,10 +2,11 @@ extends Node2D
 class_name SongManager
 
 
+signal add_score(score: int)
+
 @export var start_offset := 5.0
 
 @export var strum_leniency := 0.5
-@onready var score: Label = $"../Score"
 @onready var instrument: StringInstrument = $"../Instrument"
 
 @export var beat_indicator_spacing = 100.0
@@ -24,18 +25,18 @@ func _process(delta: float) -> void:
 	time += delta
 
 
-#func handle_strum(string: int, note: int):
-#	var notes: Array = song[string][note]
-#	if(notes.is_empty()):
-#		return
-#		
-#	var beat_difference = abs(conductor.beat - notes[0])
-#	if beat_difference >= strum_leniency:
-#		return
-#	
-#	notes.pop_front()
-#	var accuracy: int = round((1 - (beat_difference / strum_leniency)) * 100.0)
-#	score.score += accuracy
+func handle_strum(string: int, fret: int):
+	var fret_notes: Array = instrument.notes[string][fret]
+	var note_timing: float = fret_notes[0]
+	
+	var time_difference = abs(time - note_timing)
+	if time_difference >= strum_leniency:
+		return
+	
+	fret_notes.pop_front()
+	
+	var accuracy: int = round((1 - (time_difference / strum_leniency)) * 100.0)
+	add_score.emit(accuracy)
 
 
 func calc_indicator_x(fret_position: int) -> float:

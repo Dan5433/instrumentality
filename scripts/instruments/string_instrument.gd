@@ -1,9 +1,9 @@
 extends Node2D
 class_name StringInstrument
 
-const MAX_FRETS := 10
 
-const SHOWCASE := true
+const MAX_FRETS := 10
+const SHOWCASE := false
 
 @onready var song_manager: SongManager = $"../Song Manager"
 
@@ -56,7 +56,7 @@ func _process(delta: float) -> void:
 				highest = i+1
 		if highest > held_strings[string] and not Input.is_action_pressed("fret_override"):
 			play_string(string)
-			#song_manager.handle_strum(string, highest)
+			song_manager.handle_strum(string, highest)
 		held_strings[string] = highest
 	
 	queue_redraw()

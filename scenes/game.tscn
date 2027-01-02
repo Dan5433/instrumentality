@@ -44,6 +44,7 @@ layout_mode = 2
 size_flags_horizontal = 8
 max_value = 1.0
 step = 0.05
+value = 1.0
 script = ExtResource("3_u5sy4")
 
 [node name="Instrument" type="Node2D" parent="." unique_id=1242685704]
@@ -59,3 +60,5 @@ change_start_time = 0.3
 
 [node name="Song Manager" type="Node2D" parent="." unique_id=728491005]
 script = ExtResource("5_iywne")
+
+[connection signal="add_score" from="Song Manager" to="CanvasLayer/MarginContainer/Score" method="_on_song_manager_add_score"]
